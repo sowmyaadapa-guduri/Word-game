@@ -1,0 +1,54 @@
+const words = ["apple", "pizza", "robot", "cloud", "earth"];
+let chosenWord = "";
+let displayWord = [];
+let lives = 6;
+let wrongLetters = [];
+
+function startGame() {
+    chosenWord = words[Math.floor(Math.random() * words.length)];
+    displayWord = Array(chosenWord.length).fill("_");
+    lives = 6;
+    wrongLetters = [];
+
+    document.getElementById("wordDisplay").textContent = displayWord.join(" ");
+    document.getElementById("lives").textContent = lives;
+    document.getElementById("wrongLetters").textContent = "";
+    document.getElementById("guessInput").value = "";
+    document.getElementById("restartBtn").style.display = "none";
+}
+
+document.getElementById("guessBtn").addEventListener("click", () => {
+    const guess = document.getElementById("guessInput").value.toLowerCase();
+    document.getElementById("guessInput").value = "";
+
+    if (!guess.match(/[a-z]/i)) return alert("Enter a valid letter.");
+
+    if (chosenWord.includes(guess)) {
+        chosenWord.split("").forEach((letter, index) => {
+            if (letter === guess) displayWord[index] = guess;
+        });
+    } else {
+        if (!wrongLetters.includes(guess)) {
+            wrongLetters.push(guess);
+            lives--;
+        }
+    }
+
+    document.getElementById("wordDisplay").textContent = displayWord.join(" ");
+    document.getElementById("lives").textContent = lives;
+    document.getElementById("wrongLetters").textContent = wrongLetters.join(", ");
+
+    if (displayWord.join("") === chosenWord) {
+        alert("You win! The word was: " + chosenWord);
+        document.getElementById("restartBtn").style.display = "block";
+    }
+
+    if (lives <= 0) {
+        alert("Game Over! The word was: " + chosenWord);
+        document.getElementById("restartBtn").style.display = "block";
+    }
+});
+
+document.getElementById("restartBtn").addEventListener("click", startGame);
+
+startGame();
